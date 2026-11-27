@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FridayFinds — 34 real Black Friday 2026 deals, each checked at its store on 27 November 2026, with an honest verdict on whether it is really a deal.">
+<title>FridayFinds — Real Black Friday Deals, Checked Today</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./">Friday<span>Finds</span></a>
+    <p class="tagline">Real Black Friday deals, checked at the store — not scraped, not guessed.</p>
+  </div>
+</header>
+
+<main>
+  <section class="intro" aria-label="About this finder">
+    <h1>Black Friday 2026, checked deal by deal</h1>
+    <p>Every price below was read on <strong>27 November 2026</strong> from the store or the deals
+    source named on its card, with an honest verdict — a new low, a strong price, or a routine
+    sale — and the evidence behind it. Prices move fast on Black Friday, so confirm at checkout.</p>
+    <div class="stats" id="stats" aria-live="polite"></div>
+  </section>
+
+  <section class="controls" aria-label="Search and filter deals">
+    <div class="control-row">
+      <label class="search-label" for="search">Search deals
+        <input id="search" type="search" placeholder="Try “dyson”, “lego”, “tv”…" autocomplete="off">
+      </label>
+      <label for="category">Category
+        <select id="category"></select>
+      </label>
+      <label for="store">Store
+        <select id="store"></select>
+      </label>
+      <label for="min-discount">Min. discount
+        <select id="min-discount">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="30">30% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label for="sort">Sort by
+        <select id="sort">
+          <option value="score">Best deal score</option>
+          <option value="discount">Biggest discount</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="saved">Most money saved</option>
+        </select>
+      </label>
+    </div>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <button type="button" class="clear-filters" id="clear-filters" hidden>Clear search and filters</button>
+    <div class="signal-key" aria-label="What the verdicts mean">
+      <span><i class="badge badge-new-low"></i>New low — lowest price ever tracked</span>
+      <span><i class="badge badge-strong"></i>Strong price — a deep cut worth acting on</span>
+      <span><i class="badge badge-routine"></i>Routine sale — a small or ordinary discount</span>
+    </div>
+  </section>
+
+  <section aria-label="Deals">
+    <div class="deal-grid" id="deal-grid"></div>
+    <p class="empty" id="empty" hidden>No deals match that search. Try a different word, store or discount.</p>
+  </section>
+
+  <section class="method" aria-label="How deals were checked">
+    <h2>How each deal was checked</h2>
+    <ol>
+      <li>The price was read at the store or in a deals source that names the store, on 27 November 2026.</li>
+      <li>The discount is worked out from the two prices on the card — sale price against usual price.</li>
+      <li>The verdict compares the sale price with what the source had tracked before: a new low beats every earlier price, a strong price is a deep cut, a routine sale is a small one.</li>
+      <li>Links go to the product search at that store, so you land on the live listing and can confirm the price.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>FridayFinds — an independent deal finder. Not affiliated with Amazon, Best Buy, Walmart or Target.
+  Prices were checked 27 November 2026 and can change; confirm at checkout.</p>
+  <p>Black Friday 2026 · Cyber Monday 30 November 2026</p>
+</footer>
+</body>
+</html>

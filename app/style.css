@@ -1,0 +1,291 @@
+/* FridayFinds — Black Friday deal finder styles. One job: make the deals
+   easy to scan on a desktop and on a phone. Dark header, warm accent,
+   plain system fonts so the page needs no network at all. */
+
+:root {
+  --ink: #1c1a17;
+  --muted: #6b645c;
+  --paper: #faf7f2;
+  --card: #ffffff;
+  --line: #e6ded4;
+  --accent: #b3261e;
+  --accent-dark: #8f1d17;
+  --gold: #c98a1b;
+  --green: #1e6b3a;
+  --green-bg: #e3f2e7;
+  --gold-bg: #fdf3dd;
+  --grey-bg: #f0ede8;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: var(--accent); }
+
+.site-header {
+  background: #17130f;
+  color: #fff;
+  padding: 20px 16px 22px;
+}
+
+.header-inner { max-width: 1080px; margin: 0 auto; }
+
+.brand {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand span { color: #f2b234; }
+
+.tagline { margin: 4px 0 0; color: #d8cfc4; font-size: 15px; }
+
+main { max-width: 1080px; margin: 0 auto; padding: 0 16px 32px; }
+
+.intro h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 20px 0 6px;
+  letter-spacing: -0.4px;
+}
+
+.intro p { margin: 0 0 12px; max-width: 72ch; color: #3d3831; }
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  min-width: 140px;
+}
+
+.stat b { display: block; font-size: 24px; line-height: 1.1; }
+.stat span { font-size: 13px; color: var(--muted); }
+
+.controls {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+}
+
+.control-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.search-label { flex: 1 1 240px; }
+
+input[type="search"], select {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #cfc6b8;
+  border-radius: 8px;
+  padding: 9px 10px;
+  min-width: 0;
+}
+
+input[type="search"]:focus, select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.result-count { margin: 12px 0 0; font-weight: 700; }
+
+.clear-filters {
+  margin-top: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.clear-filters:hover { background: #fdecea; }
+
+.signal-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.signal-key span { display: inline-flex; align-items: center; gap: 6px; }
+
+.badge {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.badge-new-low { background: var(--green); }
+.badge-strong { background: var(--gold); }
+.badge-routine { background: #8a8378; }
+
+.deal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.deal-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.deal-card h2 {
+  font-size: 17px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.deal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.store {
+  font-weight: 700;
+  background: #17130f;
+  color: #fff;
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+.category { color: var(--muted); }
+
+.prices { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+
+.sale { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
+.was { color: var(--muted); text-decoration: line-through; font-size: 15px; }
+.off {
+  font-weight: 800;
+  color: var(--accent);
+  background: #fdecea;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 14px;
+}
+
+.verdict {
+  font-size: 14px;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 0;
+}
+
+.verdict-new-low { background: var(--green-bg); color: #144d29; }
+.verdict-strong { background: var(--gold-bg); color: #6d4c05; }
+.verdict-routine { background: var(--grey-bg); color: #4d463d; }
+
+.verdict b { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+.checked { font-size: 13px; color: var(--muted); margin: 0; }
+.source { font-size: 13px; color: var(--muted); margin: 0; }
+
+.shop-link {
+  margin-top: auto;
+  display: inline-block;
+  text-align: center;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.shop-link:hover { background: var(--accent-dark); }
+
+.empty { font-size: 16px; color: var(--muted); }
+
+.method {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.method h2 { font-size: 20px; margin-bottom: 6px; }
+.method ol { margin: 0; padding-left: 22px; color: #3d3831; }
+.method li { margin-bottom: 4px; }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 18px 16px 28px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.site-footer p { margin: 4px 0; }
+
+@media (max-width: 640px) {
+  .brand { font-size: 25px; }
+  .site-header { padding: 14px 16px 16px; }
+  .tagline { font-size: 14px; }
+  .intro h1 { font-size: 21px; margin-top: 14px; }
+  /* On a phone the tagline and heading carry the message; hide the
+     longer intro paragraph so the first deal cards appear above the
+     fold. The method section below still explains how deals were
+     checked. */
+  .intro p { display: none; }
+  /* Two-column controls on a phone so the first deal cards appear
+     without scrolling past a long stack of dropdowns. Grid, not flex,
+     so the two columns hold exactly. */
+  .control-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .control-row label { flex: none; min-width: 0; }
+  .search-label { grid-column: 1 / -1; }
+  .deal-grid { grid-template-columns: 1fr; }
+  .stat { min-width: 0; flex: 1 1 40%; padding: 6px 10px; }
+  .stat b { font-size: 20px; }
+  .deal-card { padding: 14px; }
+  .sale { font-size: 23px; }
+}
