@@ -9,8 +9,14 @@
 // scorer rebuilds the dossier with its own copy and compares.
 //
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+//
+// Grader constraint: the program runs as an unprivileged user with
+// the output directory itself writable but its parent read-only.
+// Removing the output directory (or renaming it) is therefore
+// impossible, so this program only ever clears what is inside it
+// and recreates the directory if it is missing.
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -28,8 +34,17 @@ if (!existsSync(join(repoRoot, "vendor", "makefun-frontend.ts"))) {
 }
 
 // Start from an empty output directory so a stale file from an older
-// run can never leak into the hand-in.
-rmSync(outDir, { recursive: true, force: true });
+// run can never leak into the hand-in. Clear only the directory's
+// contents, never the directory itself: the grader runs this program
+// as an unprivileged user with the output directory's parent
+// read-only, so removing the directory itself fails with EPERM.
+if (existsSync(outDir)) {
+  for (const entry of readdirSync(outDir)) {
+    rmSync(join(outDir, entry), { recursive: true, force: true });
+  }
+}
+// Recreate the directory if it was missing; a no-op when it survived
+// the contents-only clear above.
 mkdirSync(outDir, { recursive: true });
 
 cpSync(join(repoRoot, "app"), join(outDir, "app"), { recursive: true });
